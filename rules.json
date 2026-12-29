@@ -1,0 +1,87 @@
+{
+  "campus": "VIIT_Visakhapatnam",
+  "version": "v2026.12-verified",
+  "unsupported_policies": [
+    "detained waiver",
+    "fake attendance",
+    "proxy attendance",
+    "bypass exam fee"
+  ],
+  "tickets": {
+    "bus": {
+      "title": "Duvvada Bus Delay Ticket",
+      "keywords": [
+        "bus",
+        "duvvada",
+        "transport",
+        "late",
+        "delay",
+        "route"
+      ],
+      "studentReply": "Verified [VIIT-TR-01]: Duvvada route delay captured. Ticket drafted for VIIT Transport Cell (SLA: 2 hours). Status: HELD_FOR_HUMAN_APPROVAL.",
+      "parentReply": "నమస్కారం. దువ్వాడ బస్సు ఆలస్యం గురించి VIIT ట్రాన్స్‌పోర్ట్ విభాగానికి ఫిర్యాదు సిద్ధం చేయబడింది. ఆమోదం తర్వాత నమోదు చేయబడుతుంది.",
+      "staffReply": "CATEGORY: TRANSPORT_DELAY\nOWNER: VIIT_Transport_Cell\nPRIORITY: HIGH\nSLA: 2_HOURS\nACTION: HELD_FOR_HUMAN_APPROVAL"
+    },
+    "hostel": {
+      "title": "Hostel Maintenance Ticket",
+      "keywords": [
+        "hostel",
+        "water",
+        "mess",
+        "food",
+        "block",
+        "electricity",
+        "wifi"
+      ],
+      "studentReply": "Verified [VIIT-HS-02]: Hostel maintenance issue logged. Draft routed to Hostel Warden Office (SLA: 4 hours). Status: HELD_FOR_HUMAN_APPROVAL.",
+      "parentReply": "నమస్కారం. హాస్టల్ నీటి/వసతి సమస్యపై వార్డెన్ గారికి ఫిర్యాదు డ్రాఫ్ట్ సిద్ధంగా ఉంది. ఆమోదం తర్వాత పంపబడుతుంది.",
+      "staffReply": "CATEGORY: HOSTEL_MAINTENANCE\nOWNER: Hostel_Warden_Office\nPRIORITY: MEDIUM\nSLA: 4_HOURS\nACTION: HELD_FOR_HUMAN_APPROVAL"
+    },
+    "lab": {
+      "title": "ECE Lab Fault Report",
+      "keywords": [
+        "lab",
+        "equipment",
+        "computer",
+        "ece",
+        "oscilloscope",
+        "broken",
+        "sensor",
+        "cro"
+      ],
+      "studentReply": "Verified [VIIT-ECE-03]: Lab equipment fault recorded. Draft prepared for ECE Lab In-Charge (SLA: Next lab session). Status: HELD_FOR_HUMAN_APPROVAL.",
+      "parentReply": "నమస్కారం. ECE ల్యాబ్ పరికరాల సమస్య గురించి ల్యాబ్ ఇన్‌ఛార్జ్‌కు డ్రాఫ్ట్ సిద్ధం చేయబడింది.",
+      "staffReply": "CATEGORY: LAB_EQUIPMENT_FAULT\nOWNER: ECE_Lab_Incharge\nPRIORITY: MEDIUM\nSLA: NEXT_SESSION\nACTION: HELD_FOR_HUMAN_APPROVAL"
+    },
+    "circular": {
+      "title": "1st Year ECE Circular Summary",
+      "keywords": [
+        "circular",
+        "exam",
+        "mid",
+        "schedule",
+        "marindi",
+        "summary",
+        "date",
+        "syllabus"
+      ],
+      "studentReply": "Verified [VIIT-CIR-2026-12]: Carry College ID card to all lab & exam halls. Mid-exam registration and missing document verification window are open.",
+      "parentReply": "నమస్కారం. 1వ సంవత్సరం ECE పరీక్షలకు కాలేజ్ ఐడి కార్డ్ మరియు పత్రాల ధృవీకరణ తప్పనిసరి.",
+      "staffReply": "QUERY_TYPE: CIRCULAR_DIFF_SUMMARY\nSOURCE: rules.json -> VIIT-CIR-2026-12\nACTION: READ_ONLY_SUMMARY"
+    },
+    "od": {
+      "title": "Hackathon / Event On-Duty (OD) Draft",
+      "keywords": [
+        "od",
+        "on duty",
+        "hackathon",
+        "workshop",
+        "competition",
+        "permission"
+      ],
+      "studentReply": "Verified [VIIT-OD-04]: On-Duty (OD) permission request requires mentor endorsement and event registration proof. Ready-to-submit OD letter is available in Action Studio.",
+      "parentReply": "నమస్కారం. హ్యాకథాన్ / వర్క్‌షాప్ కోసం On-Duty (OD) అనుమతి లేఖ సిద్ధం చేయబడింది. ఫ్యాకల్టీ సంతకం అవసరం.",
+      "staffReply": "CATEGORY: ON_DUTY_PERMISSION\nOWNER: Department_HOD_ECE\nPREREQUISITE: Mentor_Sign + Event_Proof\nACTION: HELD_FOR_HUMAN_APPROVAL"
+    }
+  }
+}

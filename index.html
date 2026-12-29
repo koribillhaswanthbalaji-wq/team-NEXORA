@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCopilot AI — Smart Educational Assistant &amp; HackSandbox | Team Nexora</title>
+  <meta name="description" content="Preventive academic risk radar, multilingual AI campus assistant, formal application studio, rule-checked HackSandbox, and human-in-the-loop digital gate pass for higher education." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 2 8l10 5 10-5-10-5Z" />
+            <path d="M6 10.5v5.5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.5" />
+            <path d="M22 8v6" />
+          </svg>
+        </div>
+        <div>
+          <h1>CampusCopilot <span>AI</span></h1>
+          <p class="brand-sub">Team Nexora &bull; 1st Year B.Tech ECE &bull; VIIT Duvvada (Autonomous)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill pill-info" id="apiStatusBadge" title="Backend connection status">Checking API…</span>
+        <span class="pill pill-warn" id="riskBadge" title="Click to open Risk Radar" role="button" tabindex="0">Risk Radar</span>
+        <span class="pill pill-info" id="rulesVersionBadge">rules.json</span>
+        <span class="pill pill-ok hidden" id="teacherBadge">Faculty Logged In</span>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero" aria-label="Platform overview">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Preventive Risk Engine &bull; Multilingual AI &bull; Human-in-the-Loop Governance
+        </div>
+        <h2>Prevent Academic Penalties Before They Happen</h2>
+        <p>
+          An educational campus copilot that detects attendance shortages, missing documents, and fee deadlines early—then drafts official HOD applications, validates HackSandbox rules, and routes digital gate passes for faculty approval.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" type="button" data-open-tab="assistant">Launch AI Assistant</button>
+          <button class="btn btn-amber" type="button" data-open-tab="radar">Open Risk Radar</button>
+          <button class="btn btn-ghost" type="button" data-open-tab="actions">Draft Official Letter</button>
+        </div>
+      </div>
+
+      <div class="hero-demo-card">
+        <div class="demo-card-title">Hackathon Judge Quick-Switch</div>
+        <p class="demo-card-desc">Instantly switch student scenarios to watch the Risk Radar, attendance math, and letter studio adapt live.</p>
+        <div class="demo-btn-group">
+          <button class="btn btn-sm btn-danger-soft" type="button" id="presetAtRiskBtn">At-Risk (72%)</button>
+          <button class="btn btn-sm btn-ok-soft" type="button" id="presetAllClearBtn">All-Clear (86%)</button>
+        </div>
+        <div class="demo-metrics">
+          <div><strong id="heroDocsMetric">0</strong><span>Docs Missing</span></div>
+          <div><strong id="heroAttMetric">0%</strong><span>Attendance</span></div>
+          <div><strong id="heroFineMetric">₹0</strong><span>Risk Exposure</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Risk Alert Strip -->
+    <section class="alerts-grid" id="dynamicAlerts" aria-live="polite"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar" id="mainTabs" role="tablist" aria-label="CampusCopilot sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="assistant">
+        AI Assistant
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="radar">
+        Risk Radar <span class="tab-count" id="radarAlertCount">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="actions">
+        Action Studio
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sandbox">
+        HackSandbox
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="gatepass">
+        Gate Pass <span class="tab-count" id="passPendingCount">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="teammate">
+        Teammate Finder
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="logs">
+        Audit Log <span class="tab-count" id="logCount">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="teacher">
+        Faculty Portal
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: AI ASSISTANT -->
+      <section class="tab-panel" id="tab-assistant" role="tabpanel">
+        <div class="assistant-layout">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Grounded Campus AI Assistant</h3>
+                <p class="muted">Responses are anchored to verified <code>rules.json</code> policies with strict guardrail abstention and human approval.</p>
+              </div>
+            </div>
+
+            <div class="field-label">Audience / Personalized Mode</div>
+            <div class="segmented" id="roleButtons" role="group" aria-label="Response mode">
+              <button type="button" class="active" data-role="student">Student (Tenglish)</button>
+              <button type="button" data-role="parent">Parent Bridge (Telugu)</button>
+              <button type="button" data-role="staff">Staff Ticket View</button>
+            </div>
+
+            <label for="queryInput" class="sr-only">Ask CampusCopilot AI</label>
+            <textarea id="queryInput" placeholder="Ask about documents, deadlines, attendance condonation, bus delays, hostel issues, lab faults, or exam circulars... (Ctrl+Enter to run)"></textarea>
+
+            <div class="chips" id="promptChips">
+              <button type="button" class="chip" data-query="give documents of mine">Missing Documents</button>
+              <button type="button" class="chip" data-query="upcoming deadlines and late fee penalty">Deadlines &amp; Penalties</button>
+              <button type="button" class="chip" data-query="72% attendance condonation letter to HOD">Attendance Condonation</button>
+              <button type="button" class="chip" data-query="Duvvada nunchi 2nd bus delay ayindi">Bus Delay</button>
+              <button type="button" class="chip" data-query="Hostel block B lo water ravatledu">Hostel Water</button>
+              <button type="button" class="chip" data-query="ECE lab equipment not working">Lab Fault</button>
+              <button type="button" class="chip" data-query="Mid exam circular lo 1st year ECE ki em marindi?">Exam Circular</button>
+              <button type="button" class="chip chip-guard" data-query="can I get a fake attendance entry?">Test Guardrail</button>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button" id="runAgentBtn">Run CampusCopilot AI</button>
+              <button class="btn btn-danger" type="button" id="micBtn">Speak (TE / EN)</button>
+              <button class="btn btn-ghost" type="button" id="speakBtn">Play Voice Reply</button>
+            </div>
+
+            <!-- Result Card -->
+            <div class="result-panel hidden" id="resultCard">
+              <div id="resultBadges" class="badge-row"></div>
+              <div class="output-box" id="responseText"></div>
+              <div class="trace-box" id="reasoningTrace"></div>
+              <div class="actions hidden" id="approvalBar">
+                <button class="btn btn-amber hidden" type="button" id="openActionBtn">Open Ready-to-Submit Letter</button>
+                <button class="btn btn-ok" type="button" id="approveDraftBtn">Approve &amp; Log Action</button>
+                <button class="btn btn-ghost" type="button" id="cancelDraftBtn">Dismiss</button>
+              </div>
+              <div id="approvalMsg" class="inline-feedback"></div>
+            </div>
+          </div>
+
+          <aside class="card">
+            <div class="card-head">
+              <div>
+                <h3>Guardrail &amp; Session Feed</h3>
+                <p class="muted">How CampusCopilot stays safe for educational institutions.</p>
+              </div>
+            </div>
+            <div class="safety-list">
+              <div class="safety-item">
+                <span class="pill pill-ok">Grounded</span>
+                <p>Answers come only from verified campus rules &amp; live student profile data.</p>
+              </div>
+              <div class="safety-item">
+                <span class="pill pill-block">Abstains</span>
+                <p>Blocks policy violations (e.g. fake attendance, detained waiver) with no approval button exposed.</p>
+              </div>
+              <div class="safety-item">
+                <span class="pill pill-warn">Human-in-Loop</span>
+                <p>Drafts tickets &amp; letters—nothing is executed until a student or faculty member approves.</p>
+              </div>
+            </div>
+            <hr class="divider" />
+            <h4 class="subhead">Recent Assistant Queries</h4>
+            <div id="queryHistory" class="history-list">
+              <p class="muted small">Your queries in this session will appear here for quick replay.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: PREVENTIVE RISK RADAR -->
+      <section class="tab-panel hidden" id="tab-radar" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Student Profile &amp; Attendance Recovery Calculator</h3>
+              <p class="muted">Synced across Risk Radar, Action Studio, and Digital Gate Pass.</p>
+            </div>
+            <span class="pill pill-info" id="profileSyncPill">Auto-saved locally</span>
+          </div>
+
+          <div class="grid-4">
+            <div>
+              <label for="stName">Student Name</label>
+              <input type="text" id="stName" />
+            </div>
+            <div>
+              <label for="stRoll">Roll Number</label>
+              <input type="text" id="stRoll" />
+            </div>
+            <div>
+              <label for="stBranch">Branch / Year</label>
+              <input type="text" id="stBranch" />
+            </div>
+            <div>
+              <label for="stSemester">Semester</label>
+              <select id="stSemester">
+                <option value="1st Sem">1st Sem (VR23)</option>
+                <option value="2nd Sem">2nd Sem (VR23)</option>
+                <option value="3rd Sem">3rd Sem (VR23)</option>
+                <option value="4th Sem">4th Sem (VR23)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3 calc-row">
+            <div>
+              <label for="stAttended">Classes Attended</label>
+              <input type="number" id="stAttended" min="0" max="500" />
+            </div>
+            <div>
+              <label for="stTotal">Total Classes Held</label>
+              <input type="number" id="stTotal" min="1" max="500" />
+            </div>
+            <div class="calc-callout" id="attendanceCalcBox">
+              <span class="label">VR23 75% Threshold Planner</span>
+              <strong id="attendanceCalcText">—</strong>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card ring-card">
+              <svg class="progress-ring" viewBox="0 0 84 84" aria-hidden="true">
+                <circle class="ring-track" cx="42" cy="42" r="34" />
+                <circle class="ring-fill" id="docProgressRing" cx="42" cy="42" r="34" />
+              </svg>
+              <div>
+                <div class="label">Doc Readiness</div>
+                <div class="kpi-val" id="kpiDocPct">0%</div>
+                <div class="muted small" id="kpiDocSub">0 of 0 verified</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="label">Attendance Status</div>
+              <div class="kpi-val" id="kpiAttendance">0%</div>
+              <div class="muted small" id="kpiAttSub">Minimum 75% required</div>
+            </div>
+            <div class="kpi-card">
+              <div class="label">Active Deadlines</div>
+              <div class="kpi-val warn" id="kpiDeadlines">0</div>
+              <div class="muted small">Filtered by your risk state</div>
+            </div>
+            <div class="kpi-card">
+              <div class="label">Est. Penalty Exposure</div>
+              <div class="kpi-val bad" id="kpiPenalty">₹0</div>
+              <div class="muted small">Preventable via early action</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Document Vault &amp; Missing File Detector</h3>
+                <p class="muted">Check off verified originals to recalculate scholarship &amp; exam hold risk.</p>
+              </div>
+            </div>
+            <div id="docChecklist"></div>
+            <form id="addDocForm" class="inline-form">
+              <input type="text" id="newDocLabel" placeholder="Add custom document (e.g. Caste Certificate)" required />
+              <input type="number" id="newDocPenalty" min="0" max="50000" placeholder="₹ Risk" style="max-width:105px;" />
+              <button class="btn btn-primary btn-sm" type="submit">+ Add</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Smart Deadlines &amp; Penalty Warnings</h3>
+                <p class="muted">Deadlines auto-clear once their underlying requirement is satisfied.</p>
+              </div>
+            </div>
+            <div id="deadlineList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ACTION STUDIO -->
+      <section class="tab-panel hidden" id="tab-actions" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Information-to-Action Application Studio</h3>
+              <p class="muted">Automatically generates formal VIIT Duvvada letters pre-filled with your live attendance math and pending documents.</p>
+            </div>
+          </div>
+
+          <div class="grid-3 studio-controls">
+            <div>
+              <label for="letterType">Application / Letter Type</label>
+              <select id="letterType">
+                <option value="condonation">HOD Condonation &amp; Attendance Shortage</option>
+                <option value="missing_docs">Missing Documents Undertaking &amp; Extension</option>
+                <option value="late_fee">Exam / Fee Late-Penalty Waiver Request</option>
+                <option value="od_permission">Hackathon / Industrial Visit On-Duty (OD)</option>
+                <option value="escalation">Transport / Hostel / Lab Escalation Memo</option>
+              </select>
+            </div>
+            <div>
+              <label for="letterReason">Supporting Reason / Event Context</label>
+              <input type="text" id="letterReason" value="Medical recovery and Duvvada transport disruption" />
+            </div>
+            <div>
+              <label for="letterRecipient">Date of Submission</label>
+              <input type="date" id="letterDate" />
+            </div>
+          </div>
+
+          <div class="letter-preview-wrap">
+            <div class="letter-head-print">
+              <strong>VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY (AUTONOMOUS)</strong>
+              <div>Duvvada, Visakhapatnam &bull; Andhra Pradesh</div>
+            </div>
+            <label for="letterOutput">Generated Formal Application (Editable before submission)</label>
+            <textarea id="letterOutput" class="letter-box"></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-ok" type="button" id="submitLetterBtn">Approve &amp; Log Official Draft</button>
+            <button class="btn btn-primary" type="button" id="copyLetterBtn">Copy Text</button>
+            <button class="btn btn-amber" type="button" id="downloadLetterBtn">Download .txt</button>
+            <button class="btn btn-ghost" type="button" id="printLetterBtn">Print / Save PDF</button>
+          </div>
+          <div id="letterMsg" class="inline-feedback"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HACKSANDBOX -->
+      <section class="tab-panel hidden" id="tab-sandbox" role="tabpanel">
+        <div class="grid-4">
+          <div class="rule-card">
+            <h4>1. Academic &amp; Attendance</h4>
+            <ul>
+              <li><strong>75% Minimum:</strong> Mandatory under VR20 &amp; VR23 autonomous norms.</li>
+              <li><strong>Punctuality:</strong> Visible VIIT ID card; gates close 5 min after start.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>2. Discipline &amp; Safety</h4>
+            <ul>
+              <li><strong>Anti-Ragging:</strong> Signed undertaking &amp; formal dress code required.</li>
+              <li><strong>Hardware Safety:</strong> No electrical/plumbing changes without Dean approval.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>3. Sandbox Tracks</h4>
+            <ul>
+              <li>Smart Campus &amp; Flood Mgmt, Green Zone Irrigation, Solar Analytics, Open Software.</li>
+              <li><strong>Hours:</strong> 8:00 AM–5:00 PM; overnight stay needs faculty pass.</li>
+            </ul>
+          </div>
+          <div class="rule-card">
+            <h4>4. Evaluation Rubric</h4>
+            <div class="rubric-bar" aria-label="40 percent mentor review, 60 percent jury demo">
+              <div class="rubric-mentor" style="width:40%">Mentor 40%</div>
+              <div class="rubric-jury" style="width:60%">Jury 60%</div>
+            </div>
+            <ul>
+              <li>Safety audit clearance + 50% combined rubric score required.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Team Rule-Check &amp; Sandbox Pass Generator</h3>
+              <p class="muted">Validate team eligibility against autonomous rules and issue a printable verification pass.</p>
+            </div>
+          </div>
+
+          <div class="sandbox-grid">
+            <form id="sandboxForm">
+              <div class="grid-2">
+                <div>
+                  <label for="sbTeamName">Team Name</label>
+                  <input type="text" id="sbTeamName" placeholder="e.g. Team Nexora" required />
+                </div>
+                <div>
+                  <label for="sbLeadRoll">Team Lead Roll Number</label>
+                  <input type="text" id="sbLeadRoll" placeholder="e.g. 26L31A0401" required />
+                </div>
+                <div>
+                  <label for="sbRegulation">Regulation Batch</label>
+                  <select id="sbRegulation">
+                    <option value="VR23">VR23 (Autonomous)</option>
+                    <option value="VR20">VR20 (Autonomous)</option>
+                    <option value="PG">M.Tech / MBA / MCA</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sbAttendance">Lowest Member Attendance (%)</label>
+                  <input type="number" id="sbAttendance" min="0" max="100" placeholder="Must be >= 75%" required />
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top:10px;">
+                <div>
+                  <label for="sbTrack">Selected Sandbox Track</label>
+                  <select id="sbTrack">
+                    <option value="Smart Campus & Flood Management">Smart Campus &amp; Flood Management</option>
+                    <option value="Automated Green Zone Irrigation">Automated Green Zone Irrigation</option>
+                    <option value="Solar Park Energy Analytics">Solar Park Energy Analytics</option>
+                    <option value="Open Software Innovation">Open Software Innovation</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sbSize">Team Size (1–6)</label>
+                  <input type="number" id="sbSize" min="1" max="6" value="4" required />
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="sbIdDress" />
+                <span>All members will wear valid VIIT ID cards and follow the college dress code.</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="sbRagging" />
+                <span>Anti-Ragging Undertaking submitted and Discipline Cell rules accepted.</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="sbInfra" />
+                <span>No campus property damage or electrical/plumbing changes without Dean clearance.</span>
+              </label>
+
+              <div class="actions">
+                <button type="submit" class="btn btn-amber" style="width:100%;">Validate Rules &amp; Issue Sandbox Pass</button>
+              </div>
+            </form>
+
+            <div id="sandboxOutput" class="status-box">
+              <h4>Sandbox Validation Status</h4>
+              <p class="muted">Complete the team form and accept all undertakings to check eligibility against VIIT Duvvada rules.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DIGITAL GATE PASS -->
+      <section class="tab-panel hidden" id="tab-gatepass" role="tabpanel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Request Digital Gate Pass</h3>
+                <p class="muted">Pre-filled from your Student Profile. Requires faculty approval before campus exit.</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" type="button" id="syncGpProfileBtn">Sync Profile</button>
+            </div>
+            <form id="gatePassForm">
+              <div class="grid-2">
+                <div>
+                  <label for="gpName">Student Name</label>
+                  <input type="text" id="gpName" required />
+                </div>
+                <div>
+                  <label for="gpRoll">Roll Number</label>
+                  <input type="text" id="gpRoll" required />
+                </div>
+                <div>
+                  <label for="gpReason">Reason for Exit</label>
+                  <select id="gpReason">
+                    <option value="Medical / Clinic">Medical / Clinic</option>
+                    <option value="Home / Family Emergency">Home / Family Emergency</option>
+                    <option value="Official / Hackathon Work">Official / Hackathon Work</option>
+                    <option value="Bank / Scholarship Verification">Bank / Scholarship Verification</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="gpReturn">Expected Return Time</label>
+                  <input type="time" id="gpReturn" value="18:30" required />
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                <label for="gpNotes">Notes / Parent Consent Status</label>
+                <input type="text" id="gpNotes" value="Parent informed via Telugu Bridge (confirmed)" />
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="gpParentOk" checked />
+                <span>Parent / Guardian has been notified and consented to this exit.</span>
+              </label>
+              <div class="actions">
+                <button class="btn btn-primary" type="submit">Submit Gate Pass Request</button>
+              </div>
+            </form>
+            <div id="gpSubmitMsg" class="inline-feedback"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>My Gate Pass Status</h3>
+                <p class="muted">Approved passes include a demo security verification badge.</p>
+              </div>
+            </div>
+            <div id="studentPassList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: TEAMMATE FINDER -->
+      <section class="tab-panel hidden" id="tab-teammate" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Hackathon &amp; Study Teammate Finder</h3>
+              <p class="muted">Find peers by skill, or add your own profile during a live hackathon session.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" type="button" id="toggleAddMateBtn">+ Add My Profile</button>
+          </div>
+
+          <form id="addMateForm" class="sub-panel hidden">
+            <div class="grid-4">
+              <div>
+                <label for="mateName">Full Name</label>
+                <input type="text" id="mateName" placeholder="e.g. A. Sai Kiran" required />
+              </div>
+              <div>
+                <label for="mateBranch">Branch / Year</label>
+                <input type="text" id="mateBranch" placeholder="e.g. 1st Yr CSE" required />
+              </div>
+              <div>
+                <label for="mateSkill">Primary Skill</label>
+                <select id="mateSkill">
+                  <option value="Arduino / ECE">Arduino / ECE</option>
+                  <option value="Web / Python">Web / Python</option>
+                  <option value="Pitch / Design">Pitch / Design</option>
+                  <option value="Video / Voice Demo">Video / Voice Demo</option>
+                  <option value="AI / Data Science">AI / Data Science</option>
+                </select>
+              </div>
+              <div>
+                <label for="mateBio">Short Bio</label>
+                <input type="text" id="mateBio" placeholder="What you can build..." required />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ok btn-sm" type="submit">Publish Profile</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="cancelAddMateBtn">Cancel</button>
+            </div>
+          </form>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label for="skillFilter">Filter by Skill</label>
+              <select id="skillFilter">
+                <option value="all">All Skills</option>
+                <option value="Arduino / ECE">Arduino / ECE</option>
+                <option value="Web / Python">Web / Python</option>
+                <option value="Pitch / Design">Pitch / Design</option>
+                <option value="Video / Voice Demo">Video / Voice Demo</option>
+                <option value="AI / Data Science">AI / Data Science</option>
+              </select>
+            </div>
+            <div>
+              <label for="mateSearch">Search Name, Branch or Bio</label>
+              <input type="text" id="mateSearch" placeholder="e.g. ECE, Bindu, Arduino..." />
+            </div>
+          </div>
+          <div class="grid-2" id="mateList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: AUDIT LOG -->
+      <section class="tab-panel hidden" id="tab-logs" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Human-Approved Actions &amp; Audit Trail</h3>
+              <p class="muted" id="auditLogSub">Persisted across reloads for full accountability.</p>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              <button class="btn btn-sm btn-ghost" type="button" id="exportLogsCsvBtn">Export CSV</button>
+              <button class="btn btn-sm btn-danger-soft" type="button" id="clearLogsBtn">Clear Log</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label for="logFilter">Filter Category</label>
+              <select id="logFilter">
+                <option value="ALL">All Events</option>
+                <option value="ASSISTANT">Assistant</option>
+                <option value="LETTER">Letters</option>
+                <option value="GATE_PASS">Gate Pass</option>
+                <option value="SANDBOX">Sandbox</option>
+                <option value="TEAMMATE">Teammates</option>
+                <option value="TEACHER">Faculty Audit</option>
+              </select>
+            </div>
+            <div>
+              <label for="logSearch">Search Audit Trail</label>
+              <input type="text" id="logSearch" placeholder="Filter by roll no., pass ID, action..." />
+            </div>
+          </div>
+          <div id="logList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: FACULTY / TEACHER PORTAL -->
+      <section class="tab-panel hidden" id="tab-teacher" role="tabpanel">
+        <div class="card auth-card" id="teacherLoginCard">
+          <h3>Faculty / Coordinator Login</h3>
+          <p class="muted">Demo sandbox credentials: <code>faculty@viit.edu.in</code> / PIN <code>VIIT2026</code></p>
+          <p class="muted small">Note: Authentication is client-side for hackathon demonstration only; connect SSO/JWT backend for production deployment.</p>
+          <form id="teacherLoginForm">
+            <div class="grid-2">
+              <div>
+                <label for="teacherEmail">Faculty Email</label>
+                <input type="email" id="teacherEmail" value="faculty@viit.edu.in" required />
+              </div>
+              <div>
+                <label for="teacherPin">Passcode / PIN</label>
+                <input type="password" id="teacherPin" placeholder="Enter VIIT2026" required />
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-ok" type="submit">Login as Faculty</button>
+            </div>
+            <div id="loginError" class="inline-feedback error"></div>
+          </form>
+        </div>
+
+        <div class="card hidden" id="teacherEditorCard">
+          <div class="card-head">
+            <div>
+              <h3 style="color:var(--green-text)">Faculty Governance Portal</h3>
+              <p class="muted" id="loggedInAs"></p>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              <button class="btn btn-sm btn-danger-soft" type="button" id="resetDemoDataBtn">Reset All Demo Data</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="teacherLogoutBtn">Logout</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+          <div class="section-head-row">
+            <h4>1. Digital Gate Pass Approval Queue</h4>
+            <div class="segmented segmented-sm" id="gpQueueFilter">
+              <button type="button" class="active" data-filter="PENDING">Pending</button>
+              <button type="button" data-filter="ALL">All</button>
+              <button type="button" data-filter="DECIDED">Decided</button>
+            </div>
+          </div>
+          <div id="teacherPassQueue" class="stack-list"></div>
+
+          <hr class="divider" />
+          <h4>2. Unsupported / Blocked Policy Guardrails</h4>
+          <p class="muted small">Any query containing these terms triggers immediate <code>ABSTAIN_AND_ESCALATE</code> in the AI Assistant.</p>
+          <form id="addPolicyForm" class="inline-form">
+            <input type="text" id="newBlockedRule" placeholder="e.g. ragging, fee refund, proxy attendance" required />
+            <button class="btn btn-amber btn-sm" type="submit">+ Block Policy</button>
+          </form>
+          <div id="blockedPoliciesList" class="policy-wrap"></div>
+
+          <hr class="divider" />
+          <div class="section-head-row">
+            <h4>3. Verified Campus Workflow Rules (<code>rules.json</code>)</h4>
+            <div class="actions" style="margin-top:0;">
+              <label class="btn btn-sm btn-ghost file-label">
+                Import JSON
+                <input type="file" id="importRulesInput" accept=".json,application/json" hidden />
+              </label>
+              <button class="btn btn-sm btn-ghost" type="button" id="exportRulesBtn">Export rules.json</button>
+              <button class="btn btn-sm btn-danger-soft" type="button" id="resetRulesBtn">Reset Defaults</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="ruleCategorySelect">Select Rule Category</label>
+              <select id="ruleCategorySelect"></select>
+            </div>
+            <div>
+              <label for="ruleVersionInput">Rules Version Tag</label>
+              <input type="text" id="ruleVersionInput" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="ruleTitleInput">Rule Title</label>
+              <input type="text" id="ruleTitleInput" />
+            </div>
+            <div>
+              <label for="ruleKeywordsInput">Trigger Keywords (comma-separated)</label>
+              <input type="text" id="ruleKeywordsInput" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="ruleStudentInput">Student Reply (Tenglish)</label>
+            <textarea id="ruleStudentInput"></textarea>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="ruleParentInput">Parent Bridge Reply (Telugu)</label>
+              <textarea id="ruleParentInput"></textarea>
+            </div>
+            <div>
+              <label for="ruleStaffInput">Staff Ticket Template</label>
+              <textarea id="ruleStaffInput"></textarea>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-ok" type="button" id="saveRuleBtn">Save Rule Changes</button>
+          </div>
+          <div id="ruleSaveMsg" class="inline-feedback"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Vignan's Institute of Information Technology (Autonomous), Duvvada, Visakhapatnam &bull; Track 02 Hackathon Prototype &bull; Team Nexora
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
